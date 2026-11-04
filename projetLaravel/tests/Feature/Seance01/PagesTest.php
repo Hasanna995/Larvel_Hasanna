@@ -48,6 +48,17 @@ class PagesTest extends TestCase
             ->assertDontSee('Archives');
     }
 
+    public function test_m3_les_categories_sont_triees_et_liees_a_leur_page(): void
+    {
+        Categorie::factory()->create(['nom' => 'Roman', 'slug' => 'roman']);
+        Categorie::factory()->create(['nom' => 'Aventure', 'slug' => 'aventure']);
+
+        $this->get(route('categories.index'))
+            ->assertSeeInOrder(['Aventure', 'Roman'])
+            ->assertSee(route('categories.show', 'aventure'), false)
+            ->assertSee(route('categories.show', 'roman'), false);
+    }
+
     public function test_m3_chaque_categorie_affiche_son_nombre_de_livres(): void
     {
         $policier = Categorie::factory()->create(['nom' => 'Policier']);
