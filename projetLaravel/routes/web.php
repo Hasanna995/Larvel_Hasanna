@@ -2,7 +2,11 @@
 
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\EmpruntController;
+use App\Http\Controllers\GestionCategorieController;
+use App\Http\Controllers\GestionLivreController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,3 +40,29 @@ Route::get('/categories/{slug}', [CategorieController::class, 'show'])->name('ca
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
     return view('demo.hello', ['nom' => $nom]);
 })->name('demo.hello');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [AuthController::class, 'createLogin'])->name('login');
+    Route::post('/connexion', [AuthController::class, 'storeLogin'])->middleware('throttle:10,1');
+    Route::get('/inscription', [AuthController::class, 'createRegistration'])->name('register');
+    Route::post('/inscription', [AuthController::class, 'storeRegistration']);
+});
+
+Route::post('/deconnexion', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/livres/{livre}/emprunter', [EmpruntController::class, 'emprunter'])->name('livres.emprunter');
+    Route::get('/emprunts', [EmpruntController::class, 'mes'])->name('emprunts.mes');
+});
+
+Route::prefix('gestion')
+    ->name('gestion.')
+    ->middleware(['auth', 'role:admin,bibliothecaire'])
+    ->group(function () {
+        Route::resource('livres', GestionLivreController::class);
+        Route::resource('categories', GestionCategorieController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->parameters(['categories' => 'categorie']);
+        Route::get('/emprunts/retards', [EmpruntController::class, 'retards'])->name('emprunts.retards');
+        Route::post('/emprunts/{emprunt}/retour', [EmpruntController::class, 'retour'])->name('emprunts.retour');
+    });
