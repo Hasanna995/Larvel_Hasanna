@@ -37,7 +37,6 @@ return new class extends Migration
         }
 
         Schema::table('livres', function (Blueprint $table) {
-            $table->dropIndex(['titre', 'auteur']);
             $table->index('titre');
             $table->dropColumn('auteur');
         });

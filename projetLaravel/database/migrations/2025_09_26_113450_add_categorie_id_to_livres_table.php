@@ -17,7 +17,6 @@ return new class extends Migration
         Schema::table('livres', function (Blueprint $table) {
             $table->foreignId('categorie_id')
                 ->nullable()
-                ->after('disponible')          // la colonne de référence doit exister !
                 ->constrained('categories')
                 ->nullOnDelete();              // catégorie supprimée → livre « non classé »
         });
