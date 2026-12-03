@@ -1,5 +1,8 @@
 {
     "chat.tools.terminal.autoApprove": {
         "vendor/bin/pint": true
-    }
+    },
+    "intelephense.environment.includePaths": [
+        "${workspaceFolder}/projetLaravel/vendor"
+    ]
 }
