@@ -10,23 +10,18 @@ return new class extends Migration
      * Crée la table des livres.
      */
     public function up(): void
-    {
-        Schema::create('livres', function (Blueprint $table) {
-            $table->id();
-            $table->string('titre');
-            $table->string('auteur');                  // texte libre pour l'instant (voir séance 2)
-            $table->unsignedSmallInteger('annee')->nullable();
-            $table->unsignedInteger('nb_pages')->nullable();
-            $table->string('isbn')->nullable()->unique();
-            $table->text('resume')->nullable();
-            $table->string('couverture')->nullable();
-            $table->boolean('disponible')->default(true);
-            $table->timestamps();
-
-            $table->index(['titre', 'auteur']);
-            $table->index('disponible');
-        });
-    }
+{
+    Schema::create('livres', function (Blueprint $table) {
+        $table->id();
+        $table->string('titre');
+        $table->string('auteur'); // Nom de l'auteur
+        $table->text('resume')->nullable(); // Le résumé (peut être vide)
+        $table->decimal('prix', 5, 2); // Prix (ex: 19.99)
+        $table->integer('annee_publication')->nullable();
+        $table->string('couverture')->nullable(); // Pour le nom de l'image
+        $table->timestamps();
+    });
+}
 
     public function down(): void
     {
