@@ -3,6 +3,9 @@
         "vendor/bin/pint": true
     },
     "intelephense.environment.includePaths": [
-        "${workspaceFolder}/projetLaravel/vendor"
+        "${workspaceFolder}/projetLaravel/vendor",
+        "${workspaceFolder}/projetLaravel/vendor/laravel/framework/src",
+        "${workspaceFolder}/projetLaravel/vendor/phpunit/phpunit/src",
+        "${workspaceFolder}/projetLaravel/tests"
     ]
 }
