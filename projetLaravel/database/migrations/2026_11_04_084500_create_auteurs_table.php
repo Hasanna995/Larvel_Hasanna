@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom')->nullable();
+            $table->integer('annee_naissance')->nullable();
             $table->string('nationalite', 100)->nullable();
-            $table->date('date_naissance')->nullable();
             $table->text('biographie')->nullable();
             $table->timestamps();
         });

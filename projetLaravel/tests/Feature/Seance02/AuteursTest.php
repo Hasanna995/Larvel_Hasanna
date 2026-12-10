@@ -25,7 +25,7 @@ class AuteursTest extends TestCase
     {
         $this->assertTrue(Schema::hasTable('auteurs'), 'La table « auteurs » n\'existe pas.');
         $this->assertTrue(
-            Schema::hasColumns('auteurs', ['id', 'nom', 'prenom', 'nationalite', 'date_naissance', 'biographie', 'created_at']),
+            Schema::hasColumns('auteurs', ['id', 'nom', 'prenom', 'annee_naissance', 'nationalite', 'biographie', 'created_at']),
             'Il manque une colonne dans « auteurs ».'
         );
     }

@@ -20,10 +20,12 @@ class Livre extends Model
         'annee',
         'nb_pages',
         'isbn',
+        'prix',
         'resume',
         'couverture',
         'disponible',
         'categorie_id',
+        'editeur_id',
     ];
 
     protected function casts(): array
@@ -32,6 +34,7 @@ class Livre extends Model
             'disponible' => 'boolean',
             'annee' => 'integer',
             'nb_pages' => 'integer',
+            'prix' => 'decimal:2',
         ];
     }
 
@@ -46,6 +49,11 @@ class Livre extends Model
     public function auteur(): BelongsTo
     {
         return $this->belongsTo(Auteur::class);
+    }
+
+    public function editeur(): BelongsTo
+    {
+        return $this->belongsTo(Editeur::class);
     }
 
     public function emprunts(): HasMany

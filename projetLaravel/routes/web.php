@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\Admin\LivreController as AdminLivreController;
+use App\Http\Controllers\Admin\AuteurController as AdminAuteurController;
+use App\Http\Controllers\Admin\EditeurController as AdminEditeurController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategorieController;
@@ -53,6 +56,12 @@ Route::post('/deconnexion', [AuthController::class, 'logout'])->middleware('auth
 Route::middleware('auth')->group(function () {
     Route::post('/livres/{livre}/emprunter', [EmpruntController::class, 'emprunter'])->name('livres.emprunter');
     Route::get('/emprunts', [EmpruntController::class, 'mes'])->name('emprunts.mes');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('livres', AdminLivreController::class)->except(['show']);
+        Route::resource('auteurs', AdminAuteurController::class)->except(['show']);
+        Route::resource('editeurs', AdminEditeurController::class)->except(['show']);
+    });
 });
 
 Route::prefix('gestion')

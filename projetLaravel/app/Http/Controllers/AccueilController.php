@@ -19,7 +19,7 @@ class AccueilController extends Controller
             'totalCategories' => Categorie::actives()->count(),
         ];
 
-        $livresEnVedette = Livre::with(['categorie', 'auteur'])
+        $livresEnVedette = Livre::with(['categorie', 'auteur', 'editeur'])
             ->disponible()
             ->latest()
             ->take(3)

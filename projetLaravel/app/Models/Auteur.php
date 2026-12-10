@@ -14,15 +14,15 @@ class Auteur extends Model
     protected $fillable = [
         'nom',
         'prenom',
+        'annee_naissance',
         'nationalite',
-        'date_naissance',
         'biographie',
     ];
 
     protected function casts(): array
     {
         return [
-            'date_naissance' => 'date',
+            'annee_naissance' => 'integer',
         ];
     }
 
